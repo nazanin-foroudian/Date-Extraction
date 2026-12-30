@@ -14,12 +14,33 @@ def extract_dates(text: str) -> list[str]:
     print("[INFO] extract_dates() is executed.")
     dates = []
     pattern = r"(\d{4}/\d{2}/\d{2})"
+    pattern2 = r"[A-Z][a-z]+ \d{1,2}, \d{4}"
 
+
+    start = 0
+
+    while True:
+        match = re.search(pattern, text[start:])
+        if not match:
+            break
+        dates.append(match.group())
+        start += match.end()
+
+    start = 0
+
+    while True:
+        match = re.search(pattern2, text[start:])
+        if not match:
+            break
+        dates.append(match.group())
+        start += match.end()
+
+    return dates
 
 
 def main():
-    text = read_txt("../input/input.txt")
-    extract_dates(text)
+    text = read_txt("input/input.txt")
+    print(extract_dates(text))
 
 
 if __name__ == "__main__":

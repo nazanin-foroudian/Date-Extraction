@@ -1,4 +1,5 @@
 import re
+from openpyxl import Workbook
 
 
 def read_txt(path: str) -> str:
@@ -18,9 +19,28 @@ def extract_dates(text: str) -> list[str]:
     return re.findall(pattern, text)
 
 
+def add_to_excel(dates: list[str]):
+    print("[INFO] add_to_excel is executed.")
+    
+    wb = Workbook()
+    ws = wb.active
+
+    ws.title = "Dates"
+
+    ws["A1"] = "Date"
+
+    for index, date in enumerate(dates, start=2):
+        ws.cell(row=index, column=1, value=date)
+
+    ws.column_dimensions["A"].width = 25
+
+    wb.save("output/date.xlsx")
+
+
 def main():
     text = read_txt("input/input.txt")
-    print(extract_dates(text))
+    dates = extract_dates(text)
+    add_to_excel(dates)
 
 
 if __name__ == "__main__":
